@@ -1,0 +1,13 @@
+target/
+*.mv.db
+*.trace.db
+*.lock.db
+*.log
+.idea/
+*.iml
+.vscode/
+.env
+.env.*
+!.env.example
+*.pem
+*.key

@@ -1,0 +1,59 @@
+spring:
+  application:
+    name: meetspace-fullstack
+  datasource:
+    url: ${DB_URL:jdbc:h2:file:./meetspace-fullstack-db}
+    username: ${DB_USERNAME:sa}
+    password: ${DB_PASSWORD:}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+        query:
+          fail_on_pagination_over_collection_fetch: true
+  flyway:
+    enabled: true
+  h2:
+    console:
+      enabled: false
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+
+server:
+  address: ${SERVER_ADDRESS:127.0.0.1}
+  port: ${PORT:8084}
+  error:
+    include-message: never
+    include-stacktrace: never
+  shutdown: graceful
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+
+app:
+  seed-demo: ${APP_SEED_DEMO:true}
+  security:
+    jwt:
+      secret: ${JWT_SECRET_BASE64:}
+      require-configured-secret: ${JWT_REQUIRE_CONFIGURED_SECRET:false}
+      issuer: ${JWT_ISSUER:https://meetspace.local}
+      audience: ${JWT_AUDIENCE:meetspace-api}
+      ttl-minutes: ${JWT_TTL_MINUTES:15}
+    admin:
+      email: ${APP_ADMIN_EMAIL:}
+      password: ${APP_ADMIN_PASSWORD:}
+    rate-limit:
+      login-ip: 30
+      login-account: 10
+      register-ip: 10

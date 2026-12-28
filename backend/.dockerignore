@@ -1,0 +1,10 @@
+target/
+.git/
+.env
+.env.*
+*.mv.db
+*.trace.db
+*.lock.db
+*.log
+.vscode/
+.idea/
